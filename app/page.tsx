@@ -22,8 +22,15 @@ const WHATSAPP_NUMBER = "916362853636"; // ನಿಮ್ಮ WhatsApp ಸಂಖ್
 const UPI_ID = "6362853636@ptaxis";       // ನಿಮ್ಮ ನಿಜವಾದ PhonePe/GPay UPI ID
 
 const buildUpiUrl = (totalAmount: number, customerName: string) => {
-  const note = encodeURIComponent('Halli Mane Anabe - ${customerName || "Customer"}');
-  return 'upi://pay?pa=${UPI_ID}&pn=HALLI%20MANE%20ANABE&am=${totalAmount}&cu=INR&tn=${note}';
+  const safeAmount = Math.max(0, Number(totalAmount) || 0).toFixed(2);
+  const params = new URLSearchParams({
+    pa: UPI_ID.trim(),
+    pn: "HALLI MANE ANABE",
+    am: safeAmount,
+    cu: "INR",
+    tn: `Halli Mane Anabe - ${customerName || "customer"}`,
+  });
+  return `upi://pay?${params.toString()}`;
 };
 
 const PRODUCTS: Product[] = [
