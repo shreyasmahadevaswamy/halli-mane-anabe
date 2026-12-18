@@ -174,6 +174,16 @@ export default function HomePage() {
 
     return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
   };
+   const [copiedUpi, setCopiedUpi] = useState(false);
+
+const handleCopyUpi = async () => {
+  try {
+    await navigator.clipboard.writeText(UPI_ID);
+    setCopiedUpi(true);
+    setTimeout(() => setCopiedUpi(false), 2000);
+  } catch {
+    // clipboard permission ಸಿಗದಿದ್ದರೆ fallback
+  }
 
   return (
     <main className="min-h-screen bg-stone-50 text-stone-900">
@@ -301,9 +311,9 @@ export default function HomePage() {
             <span>{t.total}</span>
             <span>₹{totalAmount}</span>
           </div>
-
 <a
-  href={cartItems.length > 0 ? buildUpiUrl(totalAmount, customerName) : undefined}
+ 
+};tItems.length > 0 ? buildUpiUrl(totalAmount, customerName) : undefined}
   className={`mb-2 block w-full rounded-lg py-2.5 text-center text-sm font-semibold text-white ${
     cartItems.length > 0 ? "bg-indigo-600 hover:bg-indigo-700" : "pointer-events-none bg-stone-300"
   }`}
