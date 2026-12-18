@@ -312,8 +312,7 @@ const handleCopyUpi = async () => {
             <span>₹{totalAmount}</span>
           </div>
 <a
- 
-};tItems.length > 0 ? buildUpiUrl(totalAmount, customerName) : undefined}
+        href={cartItems.length > 0 ? buildUpiUrl(totalAmount, customerName) : undefined}
   className={`mb-2 block w-full rounded-lg py-2.5 text-center text-sm font-semibold text-white ${
     cartItems.length > 0 ? "bg-indigo-600 hover:bg-indigo-700" : "pointer-events-none bg-stone-300"
   }`}
