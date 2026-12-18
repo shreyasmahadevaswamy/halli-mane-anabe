@@ -19,6 +19,12 @@ interface Product {
 }
 
 const WHATSAPP_NUMBER = "916362853636"; // ನಿಮ್ಮ WhatsApp ಸಂಖ್ಯೆ (91 + 10 ಅಂಕಿ)
+const UPI_ID = "shreyasm52112@okaxis";       // ನಿಮ್ಮ ನಿಜವಾದ PhonePe/GPay UPI ID
+
+const buildUpiUrl = (totalAmount: number, customerName: string) => {
+  const note = encodeURIComponent('Halli Mane Anabe - ${customerName || "Customer"}');
+  return 'upi://pay?pa=${UPI_ID}&pn=HALLI%20MANE%20ANABE&am=${totalAmount}&cu=INR&tn=${note}';
+};
 
 const PRODUCTS: Product[] = [
   {
@@ -289,6 +295,14 @@ export default function HomePage() {
             <span>₹{totalAmount}</span>
           </div>
 
+<a
+  href={cartItems.length > 0 ? buildUpiUrl(totalAmount, customerName) : undefined}
+  className={`mb-2 block w-full rounded-lg py-2.5 text-center text-sm font-semibold text-white ${
+    cartItems.length > 0 ? "bg-indigo-600 hover:bg-indigo-700" : "pointer-events-none bg-stone-300"
+  }`}
+>
+  {lang === "kn" ? "UPI ಮೂಲಕ ಪಾವತಿಸಿ (GPay/PhonePe)" : "Pay via UPI (GPay/PhonePe)"}
+</a>
           <a
             href={cartItems.length > 0 ? buildWhatsAppUrl() : undefined}
             target="_blank"
