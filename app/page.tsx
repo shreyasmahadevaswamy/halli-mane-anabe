@@ -19,7 +19,10 @@ interface Product {
 }
 
 const WHATSAPP_NUMBER = "916362853636"; // ನಿಮ್ಮ WhatsApp ಸಂಖ್ಯೆ (91 + 10 ಅಂಕಿ)
-const UPI_ID = "shreyasm52112@okaxis";       // ನಿಮ್ಮ ನಿಜವಾದ PhonePe/GPay UPI ID
+const UPI_IDS = {
+  gpay: "shreyasm52112@okaxis",
+  phonepe: "6362853636@ptaxis",
+} as const;       // ನಿಮ್ಮ ನಿಜವಾದ PhonePe/GPay UPI ID
 
 const buildUpiUrl = (totalAmount: number, customerName: string) => {
   const safeAmount = Math.max(0, Number(totalAmount) || 0).toFixed(2);
