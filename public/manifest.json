@@ -1,0 +1,9 @@
+{
+  "name": "HALLI MANE ANABE",
+  "short_name": "Halli Anabe",
+  "description": "Fresh Oyster Mushrooms - Farm to Home & Hotels",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fafaf9",
+  "theme_color": "#047857"
+}
