@@ -335,4 +335,3 @@ const handleCopyUpi = async () => {
       </div>
     </main>
   );
-}
