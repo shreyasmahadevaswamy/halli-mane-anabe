@@ -16,6 +16,7 @@ interface Product {
   descKn: string;
   descEn: string;
   inStock: boolean;
+  image?: string;
 }
 
 const WHATSAPP_NUMBER = "916362853636"; // ನಿಮ್ಮ WhatsApp ಸಂಖ್ಯೆ (91 + 10 ಅಂಕಿ)
@@ -45,6 +46,7 @@ const PRODUCTS: Product[] = [
     descKn: "ಬೆಳಗಿನ ಕಟಾವು, ಮನೆಬಳಕೆಗೆ ಸೂಕ್ತ.",
     descEn: "Morning harvest, ideal for home cooking.",
     inStock: true,
+    image: "/oyster-fresh.jpg",
   },
   {
     id: "fresh-1kg",
@@ -335,3 +337,5 @@ const handleCopyUpi = async () => {
       </div>
     </main>
   );
+}
+}
