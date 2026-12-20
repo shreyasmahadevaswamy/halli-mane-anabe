@@ -1,35 +1,382 @@
-export default function Home() {
-  const phone = "916362853636";
-  const msg = encodeURIComponent(
-    "ನಮಸ್ಕಾರ, HALLI MANE ANABE Oyster Mushroom ಬುಕ್ ಮಾಡಬೇಕು."
+'use client';
+
+import React, { useMemo, useState } from 'react';
+
+type Lang = 'kn' | 'en';
+type Category = 'all' | 'fresh' | 'kits';
+
+interface Product {
+  id: string;
+  category: Exclude<Category, 'all'>;
+  price: number;
+  unitKn: string;
+  unitEn: string;
+  nameKn: string;
+  nameEn: string;
+  descKn: string;
+  descEn: string;
+  image: string;
+  inStock: boolean;
+}
+
+const UPI_ID = 'hallimaneanabe@upi'; // ನಿಮ್ಮ ನಿಜವಾದ UPI ID ಹಾಕಿ
+const MERCHANT_NAME = 'HALLI MANE ANABE';
+const WHATSAPP_NUMBER = '916362853636';
+
+const PRODUCTS: Product[] = [
+  {
+    id: 'oyster-250',
+    category: 'fresh',
+    price: 80,
+    unitKn: '250 ಗ್ರಾಂ',
+    unitEn: '250g',
+    nameKn: 'ತಾಜಾ ಸಿಂಪಿ ಅಣಬೆ',
+    nameEn: 'Fresh Oyster Mushroom',
+    descKn: 'ಬೆಳಿಗ್ಗೆ ಕೊಯ್ಲು ಮಾಡಿದ ತಾಜಾ ಸಾವಯವ ಅಣಬೆ.',
+    descEn: 'Morning-harvested fresh organic oyster mushrooms.',
+    image: '/images/oyster-250.jpg',
+    inStock: true,
+  },
+  {
+    id: 'oyster-500',
+    category: 'fresh',
+    price: 150,
+    unitKn: '500 ಗ್ರಾಂ',
+    unitEn: '500g',
+    nameKn: 'ಕುಟುಂಬ ಪ್ಯಾಕ್ ಅಣಬೆ',
+    nameEn: 'Family Pack Oyster',
+    descKn: 'ಮನೆ ಅಡುಗೆ ಮತ್ತು ಫ್ರೈಗೆ ಸೂಕ್ತವಾದ ಪ್ಯಾಕ್.',
+    descEn: 'Ideal pack for home curries, fry, and stir-fry.',
+    image: '/images/oyster-500.jpg',
+    inStock: true,
+  },
+  {
+    id: 'oyster-1kg',
+    category: 'fresh',
+    price: 280,
+    unitKn: '1 ಕೆಜಿ',
+    unitEn: '1kg',
+    nameKn: 'ಬಲ್ಕ್ / ಹೋಟೆಲ್ ಪ್ಯಾಕ್',
+    nameEn: 'Bulk / Kitchen Pack',
+    descKn: 'ಹೆಚ್ಚು ಬೇಡಿಕೆ ಮತ್ತು ಸಮಾರಂಭಗಳಿಗೆ ಉಳಿತಾಯ ಪ್ಯಾಕ್.',
+    descEn: 'Value pack for larger households and events.',
+    image: '/images/oyster-1kg.jpg',
+    inStock: true,
+  },
+  {
+    id: 'grow-kit',
+    category: 'kits',
+    price: 350,
+    unitKn: '1 ಕಿಟ್',
+    unitEn: '1 Kit',
+    nameKn: 'ಮನೆಯಲ್ಲೇ ಬೆಳೆಸುವ ಕಿಟ್',
+    nameEn: 'Home Grow Kit',
+    descKn: 'ನೀರಿನ ಸ್ಪ್ರೇ ಜೊತೆ ಸುಲಭವಾಗಿ ಅಣಬೆ ಬೆಳೆಸುವ ಬ್ಯಾಗ್.',
+    descEn: 'Ready-to-fruit grow bag with care instructions.',
+    image: '/images/grow-kit.jpg',
+    inStock: true,
+  },
+];
+
+export default function HomePage() {
+  const [lang, setLang] = useState<Lang>('kn');
+  const [category, setCategory] = useState<Category>('all');
+  const [selectedId, setSelectedId] = useState<string>(PRODUCTS[0].id);
+  const [qty, setQty] = useState<number>(1);
+  const [customerName, setCustomerName] = useState<string>('');
+  const [village, setVillage] = useState<string>('');
+  const [paymentMode, setPaymentMode] = useState<'UPI' | 'COD'>('UPI');
+  const [imgFailed, setImgFailed] = useState<Record<string, boolean>>({});
+
+  const visibleProducts = useMemo(() => {
+    if (category === 'all') return PRODUCTS;
+    return PRODUCTS.filter((p) => p.category === category);
+  }, [category]);
+
+  const selectedProduct = useMemo(
+    () => PRODUCTS.find((p) => p.id === selectedId) ?? PRODUCTS[0],
+    [selectedId]
   );
 
+  const totalAmount = selectedProduct.price * qty;
+
+  const upiUrl = useMemo(() => {
+    const params = new URLSearchParams({
+      pa: UPI_ID,
+      pn: MERCHANT_NAME,
+      am: totalAmount.toFixed(2),
+      cu: 'INR',
+      tn: `${selectedProduct.nameEn} x${qty}`,
+    });
+    return `upi://pay?${params.toString()}`;
+  }, [qty, selectedProduct.nameEn, totalAmount]);
+
+  const whatsappUrl = useMemo(() => {
+    const itemName = lang === 'kn' ? selectedProduct.nameKn : selectedProduct.nameEn;
+    const unit = lang === 'kn' ? selectedProduct.unitKn : selectedProduct.unitEn;
+    const lines = [
+      'ನಮಸ್ಕಾರ / Hello HALLI MANE ANABE,',
+      `ಉತ್ಪನ್ನ / Item: ${itemName} (${unit})`,
+      `ಪ್ರಮಾಣ / Qty: ${qty}`,
+      `ಒಟ್ಟು ಮೊತ್ತ / Total: ₹${totalAmount}`,
+      `ಪಾವತಿ / Payment: ${paymentMode}`,
+      customerName ? `ಹೆಸರು / Name: ${customerName}` : '',
+      village ? `ಗ್ರಾಮ / Address: ${village}` : '',
+    ].filter(Boolean);
+
+    return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
+  }, [customerName, lang, paymentMode, qty, selectedProduct, totalAmount, village]);
+
   return (
-    <main
-      style={{
-        minHeight: "100vh",
-        padding: 24,
-        fontFamily: "sans-serif",
-        background: "#f7f7f2",
-        color: "#111",
-      }}
-    >
-      <h1 style={{ marginTop: 0 }}>HALLI MANE ANABE</h1>
-      <p>Fresh Oyster Mushroom Booking (ಹಳ್ಳಿ ಮನೆ ಅಣಬೆ)</p>
-      <a
-        href={`https://wa.me/${phone}?text=${msg}`}
-        style={{
-          display: "inline-block",
-          padding: "12px 18px",
-          background: "#16a34a",
-          color: "#fff",
-          borderRadius: 8,
-          textDecoration: "none",
-          fontWeight: 600,
-        }}
-      >
-        WhatsApp ನಲ್ಲಿ ಬುಕ್ ಮಾಡಿ
-      </a>
+    <main className="min-h-screen bg-[#f5f3ea] text-[#182218] pb-12">
+      {/* Header */}
+      <header className="sticky top-0 z-20 bg-[#1f4d2b] text-white px-4 py-3 shadow">
+        <div className="max-w-5xl mx-auto flex items-center justify-between gap-3">
+          <div>
+            <h1 className="text-lg font-bold tracking-wide">HALLI MANE ANABE</h1>
+            <p className="text-xs text-emerald-100">
+              {lang === 'kn'
+                ? 'ಹಳ್ಳಿ ಮನೆ ಅಣಬೆ • ತಾಜಾ ಸಿಂಪಿ ಅಣಬೆ ಬುಕಿಂಗ್'
+                : 'Fresh Oyster Mushroom Booking'}
+            </p>
+          </div>
+          <div className="flex gap-1.5 bg-emerald-950/60 p-1 rounded-lg">
+            <button
+              type="button"
+              onClick={() => setLang('kn')}
+              className={`px-2.5 py-1 rounded text-xs font-semibold ${
+                lang === 'kn' ? 'bg-white text-[#1f4d2b]' : 'text-emerald-100'
+              }`}
+            >
+              ಕನ್ನಡ
+            </button>
+            <button
+              type="button"
+              onClick={() => setLang('en')}
+              className={`px-2.5 py-1 rounded text-xs font-semibold ${
+                lang === 'en' ? 'bg-white text-[#1f4d2b]' : 'text-emerald-100'
+              }`}
+            >
+              EN
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div className="max-w-5xl mx-auto px-4 pt-5 grid grid-cols-1 lg:grid-cols-3 gap-6">
+        {/* Product Cards */}
+        <section className="lg:col-span-2 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="text-base font-bold">
+              {lang === 'kn' ? 'ಉತ್ಪನ್ನವನ್ನು ಆಯ್ಕೆ ಮಾಡಿ' : 'Select a Product'}
+            </h2>
+            <div className="flex gap-2 text-xs">
+              {(
+                [
+                  ['all', lang === 'kn' ? 'ಎಲ್ಲಾ' : 'All'],
+                  ['fresh', lang === 'kn' ? 'ತಾಜಾ ಅಣಬೆ' : 'Fresh'],
+                  ['kits', lang === 'kn' ? 'ಗ್ರೋ ಕಿಟ್' : 'Grow Kits'],
+                ] as const
+              ).map(([key, label]) => (
+                <button
+                  key={key}
+                  type="button"
+                  onClick={() => setCategory(key)}
+                  className={`px-3 py-1.5 rounded-full border font-medium ${
+                    category === key
+                      ? 'bg-[#1f4d2b] text-white border-[#1f4d2b]'
+                      : 'bg-white text-[#182218] border-stone-300'
+                  }`}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {visibleProducts.map((item) => {
+              const isSelected = item.id === selectedProduct.id;
+              const showFallback = imgFailed[item.id];
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => {
+                    setSelectedId(item.id);
+                    setQty(1);
+                  }}
+                  className={`text-left rounded-2xl overflow-hidden border transition bg-white ${
+                    isSelected
+                      ? 'border-[#1f4d2b] ring-2 ring-[#1f4d2b]/30'
+                      : 'border-stone-200 hover:border-stone-400'
+                  }`}
+                >
+                  <div className="h-40 w-full bg-emerald-900/10 relative flex items-center justify-center overflow-hidden">
+                    {!showFallback ? (
+                      <img
+                        src={item.image}
+                        alt={lang === 'kn' ? item.nameKn : item.nameEn}
+                        onError={() =>
+                          setImgFailed((prev) => ({ ...prev, [item.id]: true }))
+                        }
+                        className="h-full w-full object-cover"
+                      />
+                    ) : (
+                      <div className="text-center px-4">
+                        <div className="text-2xl">🍄</div>
+                        <div className="text-xs font-semibold text-[#1f4d2b]">
+                          {lang === 'kn' ? item.unitKn : item.unitEn}
+                        </div>
+                      </div>
+                    )}
+                    {isSelected && (
+                      <span className="absolute top-2 right-2 bg-[#1f4d2b] text-white text-[11px] font-semibold px-2.5 py-0.5 rounded-full">
+                        {lang === 'kn' ? 'ಆಯ್ಕೆಯಾಗಿದೆ' : 'Selected'}
+                      </span>
+                    )}
+                  </div>
+                  <div className="p-3.5 space-y-1">
+                    <div className="flex items-baseline justify-between gap-2">
+                      <h3 className="font-bold text-sm">
+                        {lang === 'kn' ? item.nameKn : item.nameEn}
+                      </h3>
+                      <span className="font-extrabold text-[#1f4d2b]">₹{item.price}</span>
+                    </div>
+                    <p className="text-xs text-stone-600">
+                      {lang === 'kn' ? item.unitKn : item.unitEn} •{' '}
+                      {lang === 'kn' ? item.descKn : item.descEn}
+                    </p>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* Booking & Payment Panel */}
+        <aside className="bg-white rounded-2xl border border-stone-200 p-4 h-fit space-y-4 shadow-sm">
+          <div className="border-b pb-3">
+            <p className="text-xs uppercase tracking-wide text-stone-500">
+              {lang === 'kn' ? 'ಆರ್ಡರ್ ಸಾರಾಂಶ' : 'Order Summary'}
+            </p>
+            <h2 className="text-base font-bold mt-0.5">
+              {lang === 'kn' ? selectedProduct.nameKn : selectedProduct.nameEn}
+            </h2>
+            <p className="text-xs text-stone-600">
+              {lang === 'kn' ? selectedProduct.unitKn : selectedProduct.unitEn} • ₹
+              {selectedProduct.price} / {lang === 'kn' ? 'ಪ್ಯಾಕ್' : 'pack'}
+            </p>
+          </div>
+
+          {/* Quantity */}
+          <div className="flex items-center justify-between">
+            <span className="text-sm font-medium">
+              {lang === 'kn' ? 'ಪ್ರಮಾಣ (Qty)' : 'Quantity'}
+            </span>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setQty((q) => Math.max(1, q - 1))}
+                className="w-8 h-8 rounded-lg border font-bold"
+              >
+                -
+              </button>
+              <span className="w-8 text-center font-bold">{qty}</span>
+              <button
+                type="button"
+                onClick={() => setQty((q) => q + 1)}
+                className="w-8 h-8 rounded-lg border font-bold"
+              >
+                +
+              </button>
+            </div>
+          </div>
+
+          {/* Customer details */}
+          <div className="space-y-2.5">
+            <input
+              type="text"
+              value={customerName}
+              onChange={(e) => setCustomerName(e.target.value)}
+              placeholder={lang === 'kn' ? 'ನಿಮ್ಮ ಹೆಸರು' : 'Your Name'}
+              className="w-full rounded-lg border border-stone-300 px-3 py-2 text-sm"
+            />
+            <input
+              type="text"
+              value={village}
+              onChange={(e) => setVillage(e.target.value)}
+              placeholder={
+                lang === 'kn' ? 'ಗ್ರಾಮ / ಊರು / ವಿಳಾಸ' : 'Village / Address'
+              }
+              className="w-full rounded-lg border border-stone-300 px-3 py-2 text-sm"
+            />
+          </div>
+
+          {/* Payment Mode */}
+          <div className="grid grid-cols-2 gap-2 text-xs font-semibold">
+            <button
+              type="button"
+              onClick={() => setPaymentMode('UPI')}
+              className={`py-2 rounded-lg border ${
+                paymentMode === 'UPI'
+                  ? 'bg-emerald-50 border-[#1f4d2b] text-[#1f4d2b]'
+                  : 'border-stone-300 text-stone-600'
+              }`}
+            >
+              UPI / QR
+            </button>
+            <button
+              type="button"
+              onClick={() => setPaymentMode('COD')}
+              className={`py-2 rounded-lg border ${
+                paymentMode === 'COD'
+                  ? 'bg-emerald-50 border-[#1f4d2b] text-[#1f4d2b]'
+                  : 'border-stone-300 text-stone-600'
+              }`}
+            >
+              {lang === 'kn' ? 'ಪಡೆದಾಗ ಪಾವತಿ' : 'Pay on Delivery'}
+            </button>
+          </div>
+
+          {/* Total */}
+          <div className="flex items-center justify-between bg-[#f5f3ea] rounded-xl px-3.5 py-2.5">
+            <span className="text-sm font-semibold">
+              {lang === 'kn' ? 'ಒಟ್ಟು ಮೊತ್ತ' : 'Total Amount'}
+            </span>
+            <span className="text-xl font-extrabold text-[#1f4d2b]">₹{totalAmount}</span>
+          </div>
+
+          {/* UPI Button ABOVE WhatsApp Button */}
+          <div className="space-y-2.5">
+            <a
+              href={upiUrl}
+              className="block w-full text-center py-3 rounded-xl bg-[#1f4d2b] hover:bg-[#173b21] text-white font-bold text-sm transition"
+            >
+              {lang === 'kn'
+                ? `UPI ಮೂಲಕ ಪಾವತಿಸಿ (₹${totalAmount})`
+                : `Pay via UPI (₹${totalAmount})`}
+            </a>
+
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="block w-full text-center py-3 rounded-xl bg-[#16a34a] hover:bg-[#15803d] text-white font-bold text-sm transition"
+            >
+              {lang === 'kn'
+                ? 'WhatsApp ನಲ್ಲಿ ಬುಕ್ ಮಾಡಿ'
+                : 'Book on WhatsApp'}
+            </a>
+          </div>
+
+          <p className="text-[11px] text-stone-500 text-center">
+            {lang === 'kn'
+              ? `UPI ID: ${UPI_ID} • ಸಹಾಯ: 6362853636`
+              : `UPI ID: ${UPI_ID} • Support: 6362853636`}
+          </p>
+        </aside>
+      </div>
     </main>
   );
 }
