@@ -146,7 +146,7 @@ useEffect(() => {
 
   return (
     <main className="min-h-screen bg-[#f5f3ea] text-[#182218] pb-12">
-      {showIntro && (
+     {showIntro && (
   <div
     className={`fixed inset-0 z-50 flex flex-col items-center justify-between overflow-hidden bg-[#060b07] px-5 py-8 text-center text-white transition-opacity duration-300 ${
       introFade ? 'opacity-0 pointer-events-none' : 'opacity-100'
@@ -160,17 +160,23 @@ useEffect(() => {
     />
     <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/70 via-black/30 to-black/85" />
 
-    {/* Top Welcome Badge (Bold + 16px) */}
-    <div className="relative z-10 mt-2 inline-flex items-center rounded-full border border-emerald-300/45 bg-black/60 px-5 py-2 text-base font-bold tracking-wide text-emerald-200 backdrop-blur-sm">
-      {lang === 'kn' ? 'ಸುಸ್ವಾಗತ • 100% ನೈಸರ್ಗಿಕ' : 'WELCOME • 100% NATURAL'}
+    {/* Top Welcome Badge + Orange Mark One-Line Title */}
+    <div className="relative z-10 mt-2 flex flex-col items-center gap-3">
+      <div className="inline-flex items-center rounded-full border border-emerald-300/45 bg-black/60 px-5 py-2 text-base font-bold tracking-wide text-emerald-200 backdrop-blur-sm">
+        {lang === 'kn' ? 'ಸುಸ್ವಾಗತ • 100% ನೈಸರ್ಗಿಕ' : 'WELCOME • 100% NATURAL'}
+      </div>
+
+      <h1 className="text-xl font-extrabold tracking-wide text-white drop-shadow-[0_4px_12px_rgba(0,0,0,0.9)] sm:text-2xl">
+        {lang === 'kn' ? 'ಹಳ್ಳಿ ಮನೆ ಅಣಬೆಗೆ ಸ್ವಾಗತ' : 'Welcome to HALLI MANE ANABE'}
+      </h1>
     </div>
 
-    {/* Logo + Tagline (Kelage black space hatra shift maadide) */}
-    <div className="relative z-10 mt-auto mb-10 flex flex-col items-center">
+    {/* Red Mark Logo + Tagline (Swalpa Mele + Big Size) */}
+    <div className="relative z-10 mt-auto mb-24 flex flex-col items-center">
       <img
         src="/intro-logo.png.jpeg"
         alt="HALLI MANE ANABE"
-        className="w-60 max-w-[80vw] object-contain drop-shadow-[0_14px_28px_rgba(0,0,0,0.9)] sm:w-72"
+        className="w-72 max-w-[85vw] object-contain drop-shadow-[0_14px_28px_rgba(0,0,0,0.9)] sm:w-80"
       />
 
       <p className="mt-3 text-base font-bold text-emerald-100 drop-shadow">
@@ -180,7 +186,7 @@ useEffect(() => {
       </p>
     </div>
 
-    {/* Bottom Attraction Badges (Bold + 16px) */}
+    {/* Bottom Attraction Badges */}
     <div className="relative z-10 mb-2 flex flex-wrap items-center justify-center gap-2.5 text-base font-bold text-emerald-100">
       <span className="rounded-full border border-emerald-400/35 bg-black/70 px-4 py-1.5">
         {lang === 'kn' ? 'ರಾಸಾಯನಿಕ ಮುಕ್ತ' : 'Chemical-Free'}
