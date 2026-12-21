@@ -88,23 +88,23 @@ export default function HomePage() {
   const [paymentMode, setPaymentMode] = useState<'UPI' | 'COD'>('UPI');
   const [imgFailed, setImgFailed] = useState<Record<string, boolean>>({});
   const [showIntro, setShowIntro] = useState(true);
-  const [introFade, setIntroFade] = useState(false);
+const [introFade, setIntroFade] = useState(false);
 
 useEffect(() => {
-  const tFade = setTimeout(() => setIntroFade(true), 1200);
+  const tFade = setTimeout(() => setIntroFade(true), 700); // 0.7s ಗೆ fade ಶುರು
   const tHide = setTimeout(() => {
     setShowIntro(false);
     document
       .getElementById('order-sheet')
       ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }, 1500);
+  }, 1000); // 1s ಗೆ ಮುಗಿದು Order Sheet ಗೆ ಹೋಗುತ್ತದೆ
 
   return () => {
     clearTimeout(tFade);
     clearTimeout(tHide);
   };
-}, []); 
-
+}, []);
+  
   const visibleProducts = useMemo(() => {
     if (category === 'all') return PRODUCTS;
     return PRODUCTS.filter((p) => p.category === category);
@@ -148,17 +148,28 @@ useEffect(() => {
     <main className="min-h-screen bg-[#f5f3ea] text-[#182218] pb-12">
       {showIntro && (
   <div
-    className={`fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#f6f3e8] px-4 transition-opacity duration-300 ${
+    className={`fixed inset-0 z-50 flex flex-col items-center justify-center bg-gradient-to-b from-[#163a22] via-[#1f4d2b] to-[#0f2617] px-6 text-center text-[#f7f5ec] transition-opacity duration-300 ${
       introFade ? 'opacity-0 pointer-events-none' : 'opacity-100'
     }`}
   >
+    <p className="text-xs uppercase tracking-[0.25em] text-emerald-200/90">
+      {lang === 'kn' ? 'ಸುಸ್ವಾಗತ' : 'Welcome'}
+    </p>
+
     <img
       src="/logo.png"
       alt="HALLI MANE ANABE"
-      className="max-h-56 w-auto rounded-2xl object-contain shadow-md"
+      className="mt-3 max-h-44 w-auto rounded-2xl object-contain shadow-lg"
     />
-    <p className="mt-4 text-xs font-semibold tracking-wide text-[#1f4d2b]">
-      {lang === 'kn' ? 'ಆರ್ಡರ್ ಶೀಟ್ ತೆರೆಯುತ್ತಿದೆ...' : 'Opening order sheet...'}
+
+    <h1 className="mt-4 text-2xl font-bold tracking-wide text-white">
+      {lang === 'kn' ? 'ಹಳ್ಳಿ ಮನೆ ಅಣಬೆ' : 'HALLI MANE ANABE'}
+    </h1>
+
+    <p className="mt-1.5 text-sm text-emerald-100/90">
+      {lang === 'kn'
+        ? 'ತಾಜಾ ನೈಸರ್ಗಿಕ ಅಣಬೆಗಳಿಗೆ ಸ್ವಾಗತ...'
+        : 'Welcome to fresh farm oyster mushrooms...'}
     </p>
   </div>
 )}
