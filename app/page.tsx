@@ -148,29 +148,56 @@ useEffect(() => {
     <main className="min-h-screen bg-[#f5f3ea] text-[#182218] pb-12">
       {showIntro && (
   <div
-    className={`fixed inset-0 z-50 flex flex-col items-center justify-center bg-gradient-to-b from-[#163a22] via-[#1f4d2b] to-[#0f2617] px-6 text-center text-[#f7f5ec] transition-opacity duration-300 ${
+    className={`fixed inset-0 z-50 flex flex-col items-center justify-between overflow-hidden bg-[#060b07] px-6 py-10 text-center text-white transition-opacity duration-300 ${
       introFade ? 'opacity-0 pointer-events-none' : 'opacity-100'
     }`}
   >
-    <p className="text-xs uppercase tracking-[0.25em] text-emerald-200/90">
-      {lang === 'kn' ? 'ಸುಸ್ವಾಗತ' : 'Welcome'}
-    </p>
-
+    {/* Background Artwork with Dark Overlay for Readability */}
     <img
-      src="/logo.png"
-      alt="HALLI MANE ANABE"
-      className="mt-3 max-h-44 w-auto rounded-2xl object-contain shadow-lg"
+      src="/intro-bg.png"
+      alt="Halli Mane Anabe Farm Art"
+      className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-55"
     />
+    <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/75 via-black/35 to-black/85" />
 
-    <h1 className="mt-4 text-2xl font-bold tracking-wide text-white">
-      {lang === 'kn' ? 'ಹಳ್ಳಿ ಮನೆ ಅಣಬೆ' : 'HALLI MANE ANABE'}
-    </h1>
+    {/* Top Trust Pill */}
+    <div className="relative z-10 mt-2 inline-flex items-center gap-2 rounded-full border border-emerald-300/35 bg-black/50 px-4 py-1.5 text-xs font-semibold tracking-wider text-emerald-200 backdrop-blur-sm">
+      <span>{lang === 'kn' ? 'ಸುಸ್ವಾಗತ • 100% ನೈಸರ್ಗಿಕ' : 'WELCOME • 100% NATURAL'}</span>
+    </div>
 
-    <p className="mt-1.5 text-sm text-emerald-100/90">
-      {lang === 'kn'
-        ? 'ತಾಜಾ ನೈಸರ್ಗಿಕ ಅಣಬೆಗಳಿಗೆ ಸ್ವಾಗತ...'
-        : 'Welcome to fresh farm oyster mushrooms...'}
-    </p>
+    {/* Center Big Logo + Business Name */}
+    <div className="relative z-10 flex flex-col items-center">
+      <div className="rounded-3xl border border-emerald-300/30 bg-black/45 p-3 shadow-2xl backdrop-blur-sm">
+        <img
+          src="/logo.png"
+          alt="HALLI MANE ANABE"
+          className="h-36 w-36 rounded-2xl object-contain sm:h-44 sm:w-44"
+        />
+      </div>
+
+      <h1 className="mt-5 text-3xl font-extrabold tracking-wide text-white drop-shadow sm:text-4xl">
+        {lang === 'kn' ? 'ಹಳ್ಳಿ ಮನೆ ಅಣಬೆ' : 'HALLI MANE ANABE'}
+      </h1>
+
+      <p className="mt-2 max-w-xs text-sm font-medium text-emerald-100 sm:text-base">
+        {lang === 'kn'
+          ? 'ತಾಜಾ ನೈಸರ್ಗಿಕ ಅಣಬೆಗಳಿಗೆ ಸ್ವಾಗತ • ನೇರ ಫಾರ್ಮ್ ಆರ್ಡರ್'
+          : 'Fresh Oyster Mushrooms • Direct Farm Orders'}
+      </p>
+    </div>
+
+    {/* Bottom Business Attraction Badges */}
+    <div className="relative z-10 mb-2 flex flex-wrap items-center justify-center gap-2 text-[11px] font-semibold text-emerald-100">
+      <span className="rounded-full bg-emerald-950/80 px-3 py-1 border border-emerald-400/25">
+        {lang === 'kn' ? 'ರಾಸಾಯನಿಕ ಮುಕ್ತ' : 'Chemical-Free'}
+      </span>
+      <span className="rounded-full bg-emerald-950/80 px-3 py-1 border border-emerald-400/25">
+        {lang === 'kn' ? 'ಪ್ರತಿದಿನ ಕೊಯ್ಲು' : 'Daily Harvest'}
+      </span>
+      <span className="rounded-full bg-emerald-950/80 px-3 py-1 border border-emerald-400/25">
+        {lang === 'kn' ? 'ಹಳ್ಳಿ-ಹಳ್ಳಿಗೆ ವಿತರಣೆ' : 'Village Delivery'}
+      </span>
+    </div>
   </div>
 )}
       <div id="order-sheet" className="scroll-mt-20 max-w-5xl mx-auto px-4 pt-5 grid grid-cols-1 lg:grid-cols-3 gap-6">
