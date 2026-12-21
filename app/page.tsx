@@ -129,7 +129,6 @@ export default function HomePage() {
 
   return (
     <main className="min-h-screen bg-[#f5f3ea] text-[#182218] pb-12">
-      {/* Full Hero Section with Background Image & Working Menu */}
       {showIntro && (
   <div
     className={`fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#f6f3e8] px-4 transition-opacity duration-300 ${
@@ -147,7 +146,6 @@ export default function HomePage() {
   </div>
 )}
       <div id="order-sheet" className="scroll-mt-20 max-w-5xl mx-auto px-4 pt-5 grid grid-cols-1 lg:grid-cols-3 gap-6">
-      <div className="max-w-5xl mx-auto px-4 pt-5 grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Product Cards */}
         <section className="lg:col-span-2 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
