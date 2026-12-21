@@ -19,7 +19,7 @@ interface Product {
   inStock: boolean;
 }
 
-const UPI_ID = 'shreyasm52112@okaxis'; // ನಿಮ್ಮ ನಿಜವಾದ UPI ID ಹಾಕಿ
+const UPI_ID = 'm.3636-84@waaxis'; // ನಿಮ್ಮ ನಿಜವಾದ UPI ID ಹಾಕಿ
 const MERCHANT_NAME = 'HALLI MANE ANABE';
 const WHATSAPP_NUMBER = '916362853636';
 
