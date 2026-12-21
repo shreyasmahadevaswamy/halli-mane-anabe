@@ -103,7 +103,7 @@ useEffect(() => {
     clearTimeout(tFade);
     clearTimeout(tHide);
   };
-}, []);
+}, []); 
 
   const visibleProducts = useMemo(() => {
     if (category === 'all') return PRODUCTS;
