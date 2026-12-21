@@ -6,7 +6,7 @@ type Lang = 'kn' | 'en';
 type Category = 'all' | 'fresh' | 'kits';
 
 interface Product {
-  id: string;
+  id: string;  
   category: Exclude<Category, 'all'>;
   price: number;
   unitKn: string;
@@ -154,7 +154,7 @@ useEffect(() => {
   >
     {/* 2ನೇ ಚಿತ್ರ - Full Background */}
     <img
-      src="/intro-bg.png"
+      src="/intro-bg.png.jpeg"
       alt="Halli Mane Anabe Background"
       className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-50"
     />
@@ -168,7 +168,7 @@ useEffect(() => {
     {/* Center 3ನೇ ಚಿತ್ರ (Big Logo) + Name */}
     <div className="relative z-10 flex flex-col items-center">
       <img
-        src="/intro-logo.png"
+        src="/intro-logo.png.jpeg"
         alt="HALLI MANE ANABE"
         className="w-64 max-w-[85vw] object-contain drop-shadow-[0_14px_28px_rgba(0,0,0,0.85)] sm:w-80"
       />
