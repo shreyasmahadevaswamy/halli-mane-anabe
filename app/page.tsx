@@ -34,7 +34,7 @@ const PRODUCTS: Product[] = [
     nameEn: 'Fresh Oyster Mushroom',
     descKn: 'ಬೆಳಿಗ್ಗೆ ಕೊಯ್ಲು ಮಾಡಿದ ತಾಜಾ ಸಾವಯವ ಅಣಬೆ.',
     descEn: 'Morning-harvested fresh organic oyster mushrooms.',
-    image: '/oyster-250.jpg',
+    image: '/oyster-250.png.jpeg',
     inStock: true,
   },
   {
@@ -47,7 +47,7 @@ const PRODUCTS: Product[] = [
     nameEn: 'Family Pack Oyster',
     descKn: 'ಮನೆ ಅಡುಗೆ ಮತ್ತು ಫ್ರೈಗೆ ಸೂಕ್ತವಾದ ಪ್ಯಾಕ್.',
     descEn: 'Ideal pack for home curries, fry, and stir-fry.',
-    image: '/oyster-500.jpg',
+    image: '/oyster-500.png.jpeg',
     inStock: true,
   },
   {
@@ -60,7 +60,7 @@ const PRODUCTS: Product[] = [
     nameEn: 'Bulk / Kitchen Pack',
     descKn: 'ಹೆಚ್ಚು ಬೇಡಿಕೆ ಮತ್ತು ಸಮಾರಂಭಗಳಿಗೆ ಉಳಿತಾಯ ಪ್ಯಾಕ್.',
     descEn: 'Value pack for larger households and events.',
-    image: '/oyster-1kg.jpg',
+    image: '/oyster-1kg.png.jpeg',
     inStock: true,
   },
   {
@@ -73,7 +73,7 @@ const PRODUCTS: Product[] = [
     nameEn: 'Home Grow Kit',
     descKn: 'ನೀರಿನ ಸ್ಪ್ರೇ ಜೊತೆ ಸುಲಭವಾಗಿ ಅಣಬೆ ಬೆಳೆಸುವ ಬ್ಯಾಗ್.',
     descEn: 'Ready-to-fruit grow bag with care instructions.',
-    image: '/grow-kit.jpg',
+    image: '/grow-kit.png.jpeg',
     inStock: true,
   },
 ];
