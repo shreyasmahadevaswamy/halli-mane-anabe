@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 
 type Lang = 'kn' | 'en';
 type Category = 'all' | 'fresh' | 'kits';
@@ -87,6 +87,23 @@ export default function HomePage() {
   const [village, setVillage] = useState<string>('');
   const [paymentMode, setPaymentMode] = useState<'UPI' | 'COD'>('UPI');
   const [imgFailed, setImgFailed] = useState<Record<string, boolean>>({});
+  const [showIntro, setShowIntro] = useState(true);
+  const [introFade, setIntroFade] = useState(false);
+
+useEffect(() => {
+  const tFade = setTimeout(() => setIntroFade(true), 1200);
+  const tHide = setTimeout(() => {
+    setShowIntro(false);
+    document
+      .getElementById('order-sheet')
+      ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 1500);
+
+  return () => {
+    clearTimeout(tFade);
+    clearTimeout(tHide);
+  };
+}, []);
 
   const visibleProducts = useMemo(() => {
     if (category === 'all') return PRODUCTS;
