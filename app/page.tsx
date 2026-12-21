@@ -338,22 +338,36 @@ export default function HomePage() {
               {lang === 'kn' ? 'ಪಡೆದಾಗ ಪಾವತಿ' : 'Pay on Delivery'}
             </button>
           </div>
-          {paymentMode === 'UPI' && (
-  <div className="mt-3 rounded-xl border border-emerald-200 bg-emerald-50/70 p-3 text-center space-y-2">
+         {paymentMode === 'UPI' && (
+  <div
+    id="qr-payment-box"
+    className="mt-3 rounded-xl border border-emerald-200 bg-emerald-50/70 p-3 text-center space-y-2"
+  >
     <p className="text-xs font-semibold text-[#1f4d2b]">
       {lang === 'kn'
-        ? `QR ಸ್ಕ್ಯಾನ್ ಮಾಡಿ ₹${totalAmount} ಪಾವತಿಸಿ (UPI ವಿಫಲವಾದರೆ)`
-        : `Scan QR to pay ₹${totalAmount} (if UPI link fails)`}
+        ? `QR ಸ್ಕ್ಯಾನ್ ಮಾಡಿ ₹${totalAmount} ಪಾವತಿಸಿ`
+        : `Scan QR to pay ₹${totalAmount}`}
     </p>
-    <img
-      src="/upi-qr.png"
-      alt="HALLI MANE ANABE UPI QR"
-      className="mx-auto h-36 w-36 rounded-lg object-contain bg-white p-1.5 border border-stone-200"
-    />
+    <button
+      type="button"
+      onClick={() => {
+        setPaymentMode('UPI');
+        document
+          .getElementById('qr-payment-box')
+          ?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }}
+      className="mx-auto block rounded-lg border border-stone-200 bg-white p-1.5"
+    >
+      <img
+        src="/upi-qr.png"
+        alt="HALLI MANE ANABE UPI QR"
+        className="h-36 w-36 object-contain"
+      />
+    </button>
     <p className="text-[11px] text-stone-600">
       {lang === 'kn'
-        ? 'ಪಾವತಿ ನಂತರ ಕೆಳಗಿನ WhatsApp ಬಟನ್ ಒತ್ತಿ ಸ್ಕ್ರೀನ್‌ಶಾಟ್ ಕಳುಹಿಸಿ.'
-        : 'After paying, tap WhatsApp below and attach the screenshot.'}
+        ? 'ಪಾವತಿ ನಂತರ WhatsApp ಬಟನ್ ಒತ್ತಿ ಸ್ಕ್ರೀನ್‌ಶಾಟ್ ಕಳುಹಿಸಿ.'
+        : 'After paying, tap WhatsApp below and send the screenshot.'}
     </p>
   </div>
 )}
