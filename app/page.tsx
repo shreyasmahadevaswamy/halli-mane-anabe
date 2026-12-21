@@ -97,7 +97,7 @@ useEffect(() => {
     document
       .getElementById('order-sheet')
       ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }, 1000); // 1s ಗೆ ಮುಗಿದು Order Sheet ಗೆ ಹೋಗುತ್ತದೆ
+  }, 1500); // 1.5s ಗೆ ಮುಗಿದು Order Sheet ಗೆ ಹೋಗುತ್ತದೆ
 
   return () => {
     clearTimeout(tFade);
@@ -176,7 +176,7 @@ useEffect(() => {
       <img
         src="/intro-logo.png.jpeg"
         alt="HALLI MANE ANABE"
-        className="w-72 max-w-[85vw] object-contain drop-shadow-[0_14px_28px_rgba(0,0,0,0.9)] sm:w-80"
+        className="w-120 max-w-[85vw] object-contain drop-shadow-[0_14px_28px_rgba(0,0,0,0.9)] sm:w-72"
       />
 
       <p className="mt-3 text-base font-bold text-emerald-100 drop-shadow">
