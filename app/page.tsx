@@ -168,7 +168,7 @@ useEffect(() => {
     {/* Center 3ನೇ ಚಿತ್ರ (Big Logo) + Name */}
     <div className="relative z-10 flex flex-col items-center">
       <img
-        src="/intro-logo.png.jpeg"
+        src="/intro1-logo.png.jpeg.png"
         alt="HALLI MANE ANABE"
         className="w-64 max-w-[85vw] object-contain drop-shadow-[0_14px_28px_rgba(0,0,0,0.85)] sm:w-80"
       />
