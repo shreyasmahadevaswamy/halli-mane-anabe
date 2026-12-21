@@ -152,43 +152,43 @@ useEffect(() => {
       introFade ? 'opacity-0 pointer-events-none' : 'opacity-100'
     }`}
   >
-    {/* 2ನೇ ಚಿತ್ರ - Full Background */}
+    {/* Background Image */}
     <img
       src="/intro-bg.png.jpeg"
       alt="Halli Mane Anabe Background"
-      className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-50"
+      className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-55"
     />
-    <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/75 via-black/35 to-black/85" />
+    <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/70 via-black/30 to-black/85" />
 
-    {/* Top Welcome Badge */}
-    <div className="relative z-10 mt-1 inline-flex items-center rounded-full border border-emerald-300/40 bg-black/55 px-4 py-1.5 text-xs font-semibold tracking-wider text-emerald-200 backdrop-blur-sm">
+    {/* Top Welcome Badge (Bold + 16px) */}
+    <div className="relative z-10 mt-2 inline-flex items-center rounded-full border border-emerald-300/45 bg-black/60 px-5 py-2 text-base font-bold tracking-wide text-emerald-200 backdrop-blur-sm">
       {lang === 'kn' ? 'ಸುಸ್ವಾಗತ • 100% ನೈಸರ್ಗಿಕ' : 'WELCOME • 100% NATURAL'}
     </div>
 
-    {/* Center 3ನೇ ಚಿತ್ರ (Big Logo) + Name */}
-    <div className="relative z-10 flex flex-col items-center">
+    {/* Logo + Tagline (Kelage black space hatra shift maadide) */}
+    <div className="relative z-10 mt-auto mb-10 flex flex-col items-center">
       <img
-        src="/intro1-logo.png.jpeg.png"
+        src="/intro-logo.png.jpeg"
         alt="HALLI MANE ANABE"
-        className="w-64 max-w-[85vw] object-contain drop-shadow-[0_14px_28px_rgba(0,0,0,0.85)] sm:w-80"
+        className="w-60 max-w-[80vw] object-contain drop-shadow-[0_14px_28px_rgba(0,0,0,0.9)] sm:w-72"
       />
 
-      <p className="mt-3 text-sm font-semibold text-emerald-100 sm:text-base">
+      <p className="mt-3 text-base font-bold text-emerald-100 drop-shadow">
         {lang === 'kn'
           ? 'ತಾಜಾ ನೈಸರ್ಗಿಕ ಅಣಬೆಗಳಿಗೆ ಸ್ವಾಗತ • ನೇರ ಫಾರ್ಮ್ ಆರ್ಡರ್'
           : 'Fresh Oyster Mushrooms • Direct Farm Orders'}
       </p>
     </div>
 
-    {/* Bottom Attraction Badges */}
-    <div className="relative z-10 mb-1 flex flex-wrap items-center justify-center gap-2 text-[11px] font-semibold text-emerald-100">
-      <span className="rounded-full border border-emerald-400/30 bg-black/65 px-3 py-1">
+    {/* Bottom Attraction Badges (Bold + 16px) */}
+    <div className="relative z-10 mb-2 flex flex-wrap items-center justify-center gap-2.5 text-base font-bold text-emerald-100">
+      <span className="rounded-full border border-emerald-400/35 bg-black/70 px-4 py-1.5">
         {lang === 'kn' ? 'ರಾಸಾಯನಿಕ ಮುಕ್ತ' : 'Chemical-Free'}
       </span>
-      <span className="rounded-full border border-emerald-400/30 bg-black/65 px-3 py-1">
+      <span className="rounded-full border border-emerald-400/35 bg-black/70 px-4 py-1.5">
         {lang === 'kn' ? 'ಪ್ರತಿದಿನ ಕೊಯ್ಲು' : 'Daily Harvest'}
       </span>
-      <span className="rounded-full border border-emerald-400/30 bg-black/65 px-3 py-1">
+      <span className="rounded-full border border-emerald-400/35 bg-black/70 px-4 py-1.5">
         {lang === 'kn' ? 'ಹಳ್ಳಿ-ಹಳ್ಳಿಗೆ ವಿತರಣೆ' : 'Village Delivery'}
       </span>
     </div>
