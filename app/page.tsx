@@ -130,61 +130,23 @@ export default function HomePage() {
   return (
     <main className="min-h-screen bg-[#f5f3ea] text-[#182218] pb-12">
       {/* Full Hero Section with Background Image & Working Menu */}
-<section
-  id="home"
-  className="relative min-h-screen w-full bg-cover bg-center flex flex-col justify-between"
-  style={{ backgroundImage: "url('/hero-bg.png')" }}
->
-  {/* Top Navigation Bar */}
-  <header className="relative z-10 flex flex-wrap items-center justify-between gap-3 px-4 py-4 md:px-10 bg-white/75 backdrop-blur-sm border-b border-emerald-900/10">
-    <div className="flex items-center gap-2">
-      <img
-        src="/logo.png"
-        alt="HALLI MANE ANABE"
-        className="h-10 w-10 rounded-full object-contain"
-      />
-      <span className="font-bold text-[#1f4d2b] text-base md:text-lg">
-        ಹಳ್ಳಿ ಮನೆ ಅಣಬೆ
-      </span>
-    </div>
-
-    <nav className="flex flex-wrap items-center gap-2 text-xs md:text-sm font-semibold text-[#1f4d2b]">
-      <a href="#home" className="px-3 py-1.5 rounded-full bg-[#1f4d2b] text-white">
-        {lang === 'kn' ? 'ಹೋಮ್' : 'Home'}
-      </a>
-      <a href="#about" className="px-3 py-1.5 rounded-full hover:bg-emerald-100">
-        {lang === 'kn' ? 'ನಮ್ಮ ಬಗ್ಗೆ' : 'About Us'}
-      </a>
-      <a href="#products" className="px-3 py-1.5 rounded-full hover:bg-emerald-100">
-        {lang === 'kn' ? 'ಉತ್ಪನ್ನಗಳು' : 'Our Products'}
-      </a>
-      <a href="#benefits" className="px-3 py-1.5 rounded-full hover:bg-emerald-100">
-        {lang === 'kn' ? 'ಲಾಭಗಳು' : 'Benefits'}
-      </a>
-      <a href="#contact" className="px-3 py-1.5 rounded-full hover:bg-emerald-100">
-        {lang === 'kn' ? 'ಸಂಪರ್ಕ' : 'Contact'}
-      </a>
-    </nav>
-
-    <a
-      href="#products"
-      className="rounded-full bg-[#1f4d2b] px-4 py-2 text-xs md:text-sm font-bold text-white shadow hover:bg-emerald-900"
-    >
-      {lang === 'kn' ? 'ತಾಜಾ ಖರೀದಿಸಿ' : 'Buy Fresh'}
-    </a>
-  </header>
-
-  {/* Center / Bottom Action Button */}
-  <div className="relative z-10 flex justify-center pb-10 px-4">
-    <a
-      href="#products"
-      className="rounded-full bg-[#1f4d2b] px-6 py-3 text-sm md:text-base font-bold text-white shadow-lg hover:bg-emerald-900 transition"
-    >
-      {lang === 'kn' ? 'ಇನ್ನಷ್ಟು ನೋಡಿ ›' : 'Explore More ›'}
-    </a>
+      {showIntro && (
+  <div
+    className={`fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#f6f3e8] px-4 transition-opacity duration-300 ${
+      introFade ? 'opacity-0 pointer-events-none' : 'opacity-100'
+    }`}
+  >
+    <img
+      src="/logo.png"
+      alt="HALLI MANE ANABE"
+      className="max-h-56 w-auto rounded-2xl object-contain shadow-md"
+    />
+    <p className="mt-4 text-xs font-semibold tracking-wide text-[#1f4d2b]">
+      {lang === 'kn' ? 'ಆರ್ಡರ್ ಶೀಟ್ ತೆರೆಯುತ್ತಿದೆ...' : 'Opening order sheet...'}
+    </p>
   </div>
-</section>
-      
+)}
+      <div id="order-sheet" className="scroll-mt-20 max-w-5xl mx-auto px-4 pt-5 grid grid-cols-1 lg:grid-cols-3 gap-6">
       <div className="max-w-5xl mx-auto px-4 pt-5 grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Product Cards */}
         <section className="lg:col-span-2 space-y-4">
